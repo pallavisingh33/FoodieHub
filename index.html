@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodieHub — Fresh &amp; Delicious Food Ordering</title>
+  <!-- Google Fonts for clean, modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Link external CSS stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ================= NAVBAR / HEADER ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <!-- Brand Logo -->
+      <a href="#home" class="logo">
+        <span class="logo-icon" aria-hidden="true">🍽️</span>
+        <span class="logo-text">Foodie<span>Hub</span></span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#menu" class="nav-link">Menu</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right Side Actions: Cart Button & Mobile Menu Toggle -->
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="cart-btn"
+          id="open-cart-btn"
+          aria-label="Open shopping cart"
+        >
+          <span class="cart-icon" aria-hidden="true">🛒</span>
+          <span class="cart-label">Cart</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="hamburger-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO / HOMEPAGE SECTION ================= -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <!-- Left Hero Text -->
+        <div class="hero-content">
+          <span class="hero-badge">🔥 Free delivery on orders over $25</span>
+          <h1 class="hero-title">
+            Craving Something <span>Delicious?</span> We Deliver Fast.
+          </h1>
+          <p class="hero-subtitle">
+            Explore wood-fired pizzas, juicy smash burgers, creamy pastas, toasted
+            sandwiches, and chilled drinks — crafted fresh to order and delivered hot
+            to your doorstep.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#menu" class="btn btn-primary">Explore Menu</a>
+            <a href="#about" class="btn btn-outline">Our Story</a>
+          </div>
+
+          <!-- Quick Trust Highlights -->
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>30 min</strong>
+              <span>Avg. Delivery</span>
+            </div>
+            <div class="stat-item">
+              <strong>4.9 ★</strong>
+              <span>Customer Rating</span>
+            </div>
+            <div class="stat-item">
+              <strong>100%</strong>
+              <span>Fresh Ingredients</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Image -->
+        <div class="hero-image-wrapper">
+          <img
+            src="images/hero-food.jpg"
+            alt="Assortment of fresh pizza, burger, pasta, sandwich, and drinks from FoodieHub"
+            class="hero-image"
+          />
+          <div class="hero-floating-card">
+            <span class="floating-emoji" aria-hidden="true">⚡</span>
+            <div>
+              <strong>Hot &amp; Fresh</strong>
+              <p>Prepared right after you order</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MENU SECTION ================= -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Our Menu</span>
+          <h2 class="section-title">Freshly Prepared Favorites</h2>
+          <p class="section-subtitle">
+            Search for your favorite dish or filter by category to build your meal.
+          </p>
+        </div>
+
+        <!-- Search Bar & Category Filter Controls -->
+        <div class="menu-controls">
+          <!-- Search Box -->
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search pizza, burger, pasta, sandwich, drinks..."
+              aria-label="Search food items"
+            />
+            <button
+              type="button"
+              id="clear-search-btn"
+              class="clear-search-btn hidden"
+              aria-label="Clear search"
+            >
+              ×
+            </button>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Food Categories">
+            <button type="button" class="category-btn active" data-category="All">All</button>
+            <button type="button" class="category-btn" data-category="Pizza">Pizza</button>
+            <button type="button" class="category-btn" data-category="Burger">Burger</button>
+            <button type="button" class="category-btn" data-category="Pasta">Pasta</button>
+            <button type="button" class="category-btn" data-category="Sandwich">Sandwich</button>
+            <button type="button" class="category-btn" data-category="Drinks">Drinks</button>
+          </div>
+        </div>
+
+        <!-- Food Items Grid (Populated dynamically by script.js) -->
+        <div class="menu-grid" id="menu-grid"></div>
+
+        <!-- Empty State (Shown when search/filter finds no items) -->
+        <div class="empty-menu hidden" id="empty-menu">
+          <p class="empty-emoji" aria-hidden="true">🍽️</p>
+          <h3>No dishes found</h3>
+          <p>Try searching a different keyword or switching categories.</p>
+          <button type="button" class="btn btn-primary" id="reset-filters-btn">
+            Show All Dishes
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section class="about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-cards">
+          <div class="feature-card">
+            <span class="feature-icon" aria-hidden="true">🥗</span>
+            <h3>Farm-Fresh Ingredients</h3>
+            <p>We source crisp vegetables, artisan cheeses, and quality herbs daily.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon" aria-hidden="true">👨‍🍳</span>
+            <h3>Chef-Crafted Recipes</h3>
+            <p>Every pizza, burger, pasta, and sandwich is cooked fresh when ordered.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon" aria-hidden="true">🛵</span>
+            <h3>Lightning-Fast Delivery</h3>
+            <p>Insulated packaging keeps hot meals piping hot and drinks ice cold.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon" aria-hidden="true">💳</span>
+            <h3>Simple Ordering</h3>
+            <p>Browse, customize quantities, and check out in seconds with zero hassle.</p>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <span class="section-tag">About Us</span>
+          <h2 class="section-title">Why People Love FoodieHub</h2>
+          <p>
+            Started by food lovers who believe great comfort food shouldn't take forever,
+            <strong>FoodieHub</strong> brings restaurant-quality meals straight to your
+            table. From hand-stretched sourdough pizzas to creamy pastas and refreshing
+            beverages, we focus on bold flavor and warm hospitality.
+          </p>
+          <p>
+            Whether you are studying late, hosting friends, or treating yourself after a
+            long day, our kitchen is ready to serve you something unforgettable.
+          </p>
+          <a href="#menu" class="btn btn-primary">Order Your Meal</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section class="contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="section-tag">Contact Us</span>
+          <h2 class="section-title">Get In Touch</h2>
+          <p>
+            Have a question about an order, catering, or feedback? Reach out to our team
+            anytime.
+          </p>
+
+          <ul class="contact-details">
+            <li>
+              <span aria-hidden="true">📍</span>
+              <div>
+                <strong>Location</strong>
+                <p>42 Flavor Street, Downtown Food District</p>
+              </div>
+            </li>
+            <li>
+              <span aria-hidden="true">📞</span>
+              <div>
+                <strong>Phone</strong>
+                <p>+1 (555) 234-5678</p>
+              </div>
+            </li>
+            <li>
+              <span aria-hidden="true">✉️</span>
+              <div>
+                <strong>Email</strong>
+                <p>hello@foodiehub.example</p>
+              </div>
+            </li>
+            <li>
+              <span aria-hidden="true">🕒</span>
+              <div>
+                <strong>Opening Hours</strong>
+                <p>Daily: 10:00 AM – 11:30 PM</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Simple Contact Form -->
+        <form class="contact-form" id="contact-form">
+          <h3>Send Us a Message</h3>
+          <div class="form-group">
+            <label for="contact-name">Your Name</label>
+            <input
+              type="text"
+              id="contact-name"
+              placeholder="e.g. Aarav Sharma"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Email Address</label>
+            <input
+              type="email"
+              id="contact-email"
+              placeholder="e.g. aarav@example.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea
+              id="contact-message"
+              rows="4"
+              placeholder="Write your feedback or question here..."
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          <p class="form-feedback hidden" id="contact-feedback"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <a href="#home" class="logo footer-logo">
+          <span class="logo-icon" aria-hidden="true">🍽️</span>
+          <span class="logo-text">Foodie<span>Hub</span></span>
+        </a>
+        <p>Fresh, fast, and flavorful food delivered right to you.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <p class="footer-copy">© 2026 FoodieHub. Built with HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- ================= SLIDE-OVER CART DRAWER & CHECKOUT ================= -->
+  <div class="cart-overlay hidden" id="cart-overlay"></div>
+
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Cart">
+    <!-- Cart Header -->
+    <div class="cart-header">
+      <h2>Your Cart 🛒</h2>
+      <button
+        type="button"
+        class="close-cart-btn"
+        id="close-cart-btn"
+        aria-label="Close cart"
+      >
+        ×
+      </button>
+    </div>
+
+    <!-- Cart Body: Items List OR Empty Message -->
+    <div class="cart-body" id="cart-body">
+      <div class="cart-items" id="cart-items"></div>
+
+      <div class="cart-empty" id="cart-empty">
+        <span class="cart-empty-icon" aria-hidden="true">🛍️</span>
+        <h3>Your cart is empty</h3>
+        <p>Add some tasty food from our menu to get started!</p>
+      </div>
+
+      <!-- Checkout Form (Hidden until user clicks Proceed to Checkout) -->
+      <form class="checkout-form hidden" id="checkout-form" novalidate>
+        <div class="checkout-header">
+          <h3>Delivery Details</h3>
+          <button type="button" class="link-btn" id="back-to-cart-btn">
+            ← Edit Cart
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label for="customer-name">Customer Name *</label>
+          <input
+            type="text"
+            id="customer-name"
+            placeholder="Enter your full name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="customer-address">Delivery Address *</label>
+          <textarea
+            id="customer-address"
+            rows="3"
+            placeholder="House/Flat No., Street, Landmark, City"
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="customer-phone">Phone Number (Optional)</label>
+          <input
+            type="tel"
+            id="customer-phone"
+            placeholder="e.g. 9876543210"
+          />
+        </div>
+
+        <p class="checkout-error hidden" id="checkout-error"></p>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          Place Order
+        </button>
+      </form>
+
+      <!-- Order Success Receipt (Shown after placing order) -->
+      <div class="order-success hidden" id="order-success">
+        <div class="success-badge" aria-hidden="true">✓</div>
+        <h3>Order Confirmed!</h3>
+        <p id="order-success-message"></p>
+        <div class="order-summary-box" id="order-summary-box"></div>
+        <button type="button" class="btn btn-primary btn-full" id="new-order-btn">
+          Order More Food
+        </button>
+      </div>
+    </div>
+
+    <!-- Cart Footer: Totals & Actions -->
+    <div class="cart-footer" id="cart-footer">
+      <div class="price-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <div class="price-row">
+        <span>Delivery Fee</span>
+        <span id="cart-delivery">$0.00</span>
+      </div>
+      <div class="price-row total-row">
+        <span>Total</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+
+      <div class="cart-footer-actions">
+        <button type="button" class="btn btn-danger-outline" id="clear-cart-btn">
+          Clear Cart
+        </button>
+        <button type="button" class="btn btn-primary" id="checkout-btn">
+          Checkout
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification (Shows quick feedback when adding items) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Link external JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>
